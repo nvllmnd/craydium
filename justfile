@@ -8,7 +8,7 @@ project_full_name := "{{project_name}} :: {{project_short_desc}}"
 build_root := "./bin"
 
 # TODO: Change Bin Executable Name (if any)
-bin_executable_name := "out"
+bin_executable_name := "raydium"
 
 # Build directories
 debug_dir := build_root + "/debug"

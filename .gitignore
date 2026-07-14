@@ -23,3 +23,7 @@ subprojects/*
 !subprojects/*.wrap
 .cache/
 bin/
+
+
+output_media/*
+
