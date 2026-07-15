@@ -12,6 +12,12 @@ static StringPad PAD = {};
 
 static constexpr const usize PAD_SIZE = MEGABYTES(16);
 
+#if __cplusplus
+#endif
+
+#if defined(__cpp_lib_print)
+#endif
+
 StringPad* rad::scratchpad() noexcept {
   if (!PAD_MEM_BEGIN || !PAD_MEM_END) [[unlikely]] {
     void* begin = mmap(nullptr, PAD_SIZE, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);

@@ -5,7 +5,8 @@ project(
   version: files('.version'),
   default_options: [
     # 'c_std=c23,c2y,c2x,gnu2x,gnu23,gnu2y',
-    'cpp_std=c++20,c++23,c++26',
+    # 'cpp_std=c++2a,c++20c++23,c++26,gnu++2a,gnu++20,gnu++23,gnu++26',
+    'cpp_std=c++latest,c++23,c++26,gnu++23,gnu++26',
     'cpp_eh=none',
     'cpp_rtti=false',
     'werror=true',

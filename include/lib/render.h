@@ -1,6 +1,6 @@
 #pragma once
 
-#include "lib/vec.h"
+#include "lib/vec.hpp"
 #include "nv/core/constants.h"
 #include "nv/core/intdefs.h"
 #include "nv/cxx/slice.hpp"
