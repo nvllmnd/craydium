@@ -14,6 +14,9 @@ struct StringPad;
 
 namespace rad {
 
+
+
+
 // TODO: Add these types to libnv for C++ implementations
 
 static constexpr usize stringlen(const char* str, isize upper_bound) noexcept {

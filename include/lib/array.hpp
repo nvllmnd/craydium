@@ -28,7 +28,14 @@ struct Array {
   /// @brief compile time index
   consteval const T& cget(i32 index) const& noexcept {
     static_assert(index >= 0 && index < N);
-    return &this->data[index];
+    return this->data[index];
+  }
+
+  /// @brief compile time index
+  template <i32 I>
+  constexpr const T& cget() const& noexcept {
+    static_assert(I >= 0 && I < N);
+    return this->data[I];
   }
 
   /// @brief runtime checked version of get
@@ -50,7 +57,15 @@ struct Array {
   /// @brief only asserts index in debug builds, otherwise
   /// no checking on given index is done.
   /// @details providing an index outside the range of this array (in release builds) is UB
-  constexpr T& operator[](std::ptrdiff_t index) noexcept {
+  constexpr T& operator[](std::ptrdiff_t index) & noexcept {
+    assert_debug(index >= 0 && index < N, "index: %li is outside the range of Array of Size: %d", index, N);
+    return this->data[index];
+  }
+
+  /// @brief only asserts index in debug builds, otherwise
+  /// no checking on given index is done.
+  /// @details providing an index outside the range of this array (in release builds) is UB
+  constexpr const T& operator[](std::ptrdiff_t index) const& noexcept {
     assert_debug(index >= 0 && index < N, "index: %li is outside the range of Array of Size: %d", index, N);
     return this->data[index];
   }
@@ -96,5 +111,23 @@ struct Array {
     }
   }
 };
+
+template <i32 I, typename T, i32 N>
+constexpr const T& cget(const Array<T, N>& self) noexcept {
+  static_assert(I >= 0 && I < self.size());
+  return self.data[I];
+}
+
+template <typename T, i32 N>
+consteval const T& cget(const Array<T, N>& self, i32 index) noexcept {
+  return cget<index, T, N>(self);
+}
+
+template <i32 N>
+using FloatArray = Array<f32, N>;
+
+using Fvec4 = FloatArray<4>;
+using Fvec3 = FloatArray<3>;
+using Fvec2 = FloatArray<2>;
 
 }  // namespace nv::array

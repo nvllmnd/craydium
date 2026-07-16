@@ -4,6 +4,7 @@
 #include <cmath>
 #include <variant>
 
+#include "array.hpp"
 #include "lib/common.h"
 #include "nv/core/intdefs.h"
 
@@ -165,6 +166,11 @@ struct V3 {
 
 struct Vec {
   f32 x, y, z, w;
+
+  static constexpr const i32 DIM_LEN = 4;
+
+  template <i32 N>
+  static constexpr Vec from(const nv::array::Array<f32, N>& arr) noexcept;
 
   /// @brief x squared
   constexpr f32 xx() const noexcept { return this->x * this->x; }
@@ -370,5 +376,35 @@ consteval V3 v3(f32 x, f32 y, f32 z) noexcept { return {.x = x, .y = y, .z = z};
 consteval V3 v3(const Color& color) noexcept { return color.as_v3(); }
 
 }  // namespace ct
+
+template <>
+constexpr Vec Vec::from(const nv::array::Array<f32, 4>& arr) noexcept {
+  return {
+      .x = arr[0],
+      .y = arr[1],
+      .z = arr[2],
+      .w = arr[3],
+  };
+}
+
+template <>
+constexpr Vec Vec::from(const nv::array::Array<f32, 3>& arr) noexcept {
+  return {
+      .x = arr[0],
+      .y = arr[1],
+      .z = arr[2],
+      .w = 1.f,
+  };
+}
+
+template <>
+constexpr Vec Vec::from(const nv::array::Array<f32, 2>& arr) noexcept {
+  return {
+      .x = arr[0],
+      .y = arr[1],
+      .z = 0.f,
+      .w = 1.f,
+  };
+}
 
 }  // namespace rad

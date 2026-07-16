@@ -2,6 +2,7 @@
 
 #include <SDL3/SDL_render.h>
 #include <SDL3/SDL_surface.h>
+#include "matrix.hpp"
 #define SDL_MAIN_USE_CALLBACKS
 
 #include <SDL3/SDL.h>
@@ -24,6 +25,21 @@ static SDL_Texture* texture = NULL;
 
 SDL_AppResult SDL_AppInit(void**, int, char**) {
   CANVAS = Canvas::make(WIDTH, HEIGHT);
+
+  rad::mat::Mat4 a = {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1};
+
+  rad::mat::Mat4 b = {2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2};
+
+  auto t = a * b;
+
+  Vec v = {};
+  auto tt = a * v;
+
+  (void)t;
+  (void)tt;
+
+
+
 
   const i32 wflags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_VULKAN;
   /* Create the window */
