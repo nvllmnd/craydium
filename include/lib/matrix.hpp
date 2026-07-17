@@ -1,7 +1,5 @@
 #pragma once
 
-#include <cstddef>
-
 #include "array.hpp"
 #include "nv/core/attributes.h"
 #include "nv/core/debug.h"
@@ -49,7 +47,7 @@ constexpr i32 index_of() noexcept {
 }
 
 template <i32 W, i32 H, i32 X, i32 Y>
-constexpr i32 index_of_ct() noexcept {
+consteval i32 index_of_ct() noexcept {
   constexpr const i32 I = (X * W) + Y;
   static_assert(I >= 0 && I < (W * H));
   return I;
@@ -73,6 +71,9 @@ struct Mat {
 
   static consteval i32 len() noexcept { return DIM_X * DIM_Y; }
 
+  // template<i32 X,
+  // constexpr i32 index_of
+
   FloatArray<COUNT> data;
 
   // f32 data[COUNT];
@@ -87,9 +88,24 @@ struct Mat {
     return this->data[i];
   }
 
+  constexpr void set(f32 val, i32 x, i32 y) noexcept {
+    f32* elem = this->index(x, y);
+    *elem = val;
+  }
+
   static constexpr Mat<DIM_X, DIM_Y> make(const nv::array::Array<f32, COUNT>& vals) noexcept { return {vals}; }
 
-  constexpr f32* index(i32 x, i32 y) noexcept {
+  constexpr f32* index(i32 x, i32 y) & noexcept {
+    static constexpr const i32 LEN = Mat<DIM_X, DIM_Y>::len();
+    const i32 i = (x * DIM_Y) + y;
+
+    assert_debug(i >= 0 && i < LEN, "index: %d for 2d access at x: %d, y: %d would overflow matrix of length: %d", i, x,
+                 y, LEN);
+
+    return &this->data[i];
+  }
+
+  constexpr const f32* index(i32 x, i32 y) const& noexcept {
     static constexpr const i32 LEN = Mat<DIM_X, DIM_Y>::len();
     const i32 i = (x * DIM_Y) + y;
 
@@ -162,25 +178,22 @@ using Mat2 = Mat<2, 2>;
 
 constexpr Mat4 identity4() noexcept {
   return {
-      1.f, 0.f, 0.f, 0.f,
-      0.f, 1.f, 0.f, 0.f,
-      0.f, 0.f, 1.f, 0.f,
-      0.f, 0.f, 0.f, 1.f,
+      1.f, 0.f, 0.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f, 0.f, 1.f,
   };
 }
 
 constexpr Mat3 identity3() noexcept {
   return {
-      1.f, 0.f, 0.f,
-      0.f, 1.f, 0.f,
-      0.f, 0.f, 1.f,
+      1.f, 0.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f, 1.f,
   };
 }
 
 constexpr Mat2 identity2() noexcept {
   return {
-      1.f, 0.f,
-      0.f, 1.f,
+      1.f,
+      0.f,
+      0.f,
+      1.f,
   };
 }
 
